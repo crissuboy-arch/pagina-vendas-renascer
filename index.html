@@ -25,7 +25,24 @@
 @keyframes astral-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes astral-float{0%,100%{transform:translateY(0) rotate(-.45deg)}50%{transform:translateY(-9px) rotate(.45deg)}}
 @media(prefers-reduced-motion:reduce){.hero-collection .celestial-ring,.hero-collection>img{animation:none!important;transform:none!important;will-change:auto}}
-</style></head>
+</style><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1591190963057446');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1591190963057446&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
 <body>
 
 <div class="wrap"><nav aria-label="Navegação principal"><a class="logo" href="#inicio">RENASCER <span>2027</span></a><a class="navlink" href="#acessos">A coleção completa</a></nav>
@@ -42,11 +59,27 @@
 <script id="collection-checkout">
 // Set only to a real, configured checkout supplied by the owner.
 const CHECKOUT_URL = 'https://pay.hotmart.com/G108793581B?checkoutMode=10';
+function checkoutUrlWithTracking() {
+  const dest = new URL(CHECKOUT_URL);
+  const params = new URLSearchParams(window.location.search);
+  const forward = /^(utm_.*|fbclid|src|sck)$/i;
+  for (const [key, value] of params.entries()) {
+    if (forward.test(key) && value && !dest.searchParams.has(key)) {
+      dest.searchParams.set(key, value);
+    }
+  }
+  return dest.toString();
+}
 document.querySelectorAll('[data-purchase]').forEach(button => {
   if (CHECKOUT_URL) {
     button.disabled = false;
     button.removeAttribute('title');
-    button.addEventListener('click', () => { window.location.assign(CHECKOUT_URL); });
+    button.addEventListener('click', () => {
+      if (typeof fbq === 'function') {
+        fbq('track', 'InitiateCheckout', {value: 19.90, currency: 'BRL'});
+      }
+      window.location.assign(checkoutUrlWithTracking());
+    });
   } else {
     button.disabled = true;
   }
